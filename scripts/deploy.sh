@@ -49,7 +49,7 @@ case "$PLAN_EXIT" in
     0)
         echo "PLAN EXITED $PLAN_EXIT, NO CHANGES FOR $ENVIRONMENT" ;;
     1)
-        echo "PLAN EXITED $PLAN_EXIT, PLAN FAILED" ;;
+        echo "PLAN EXITED $PLAN_EXIT, PLAN FAILED"; exit 1 ;;
     2)
         echo "PLAN EXITED $PLAN_EXIT, CHANGES DETECTED" ;;
 esac
