@@ -1,12 +1,10 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: directory
-  namespace: project
+  name: firstservice
   labels:
-    app: directory
+    app: firstservice
 spec:
-  replicas: 2
   strategy:
     type: RollingUpdate
     rollingUpdate:
@@ -14,15 +12,15 @@ spec:
       maxUnavailable: 0
   selector:
     matchLabels:
-      app: directory
+      app: firstservice
   template:
     metadata:
       labels:
-        app: directory
+        app: firstservice
     spec:
       containers:
-      - name: directory
-        image: project/directory:v1
+      - name: firstservice
+        image: project/firstservice:v1
         command: ["/bin/sh", "-c", "touch /tmp/ready && exec uvicorn app:app --host 0.0.0.0 --port 8000"]
         ports:
         - containerPort: 8000

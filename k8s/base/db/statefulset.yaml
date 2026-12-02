@@ -2,12 +2,10 @@ apiVersion: apps/v1
 kind: StatefulSet
 metadata:
   name: db
-  namespace: project
   labels:
     app: db
 spec:
   serviceName: db-headless
-  replicas: 1
   selector:
     matchLabels:
       app: db

@@ -2,11 +2,9 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: cache
-  namespace: project
   labels:
     app: cache
 spec:
-  replicas: 1
   selector:
     matchLabels:
       app: cache
