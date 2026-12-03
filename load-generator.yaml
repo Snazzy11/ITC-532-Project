@@ -2,11 +2,9 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: load-generator
-  namespace: project
   labels:
     app: load-generator
 spec:
-  replicas: 3
   selector:
     matchLabels:
       app: load-generator

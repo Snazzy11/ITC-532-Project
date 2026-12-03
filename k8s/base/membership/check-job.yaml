@@ -2,7 +2,6 @@ apiVersion: batch/v1
 kind: Job
 metadata:
   name: membership-check
-  namespace: project
 spec:
   backoffLimit: 6
   ttlSecondsAfterFinished: 600
