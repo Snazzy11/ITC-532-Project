@@ -20,8 +20,9 @@ case "$ENVIRONMENT" in
   *) usage ;;
 esac
 
-# Run from the application stack.
-cd "$(dirname "$0")/../terraform/stacks/app"
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+OVERLAY_DIR="$ROOT/k8s/overlays/$ENVIRONMENT"
+cd "$ROOT/terraform/stacks/app"
 
 # OpenTofu colors its output even into a log file. This keeps your logs plain text.
 export TF_CLI_ARGS="-no-color"
@@ -31,6 +32,9 @@ tofu init -input=false
 tofu workspace select -or-create "$ENVIRONMENT"
 
 if [ "$MODE" = "teardown" ]; then
+  if [ -d "$OVERLAY_DIR" ]; then
+    kubectl delete -k "$OVERLAY_DIR" --ignore-not-found
+  fi
   # 2. tofu destroy -auto-approve -input=false, so the teardown asks nothing.
   tofu destroy -auto-approve -input=false
   echo "teardown of $ENVIRONMENT complete"
@@ -56,7 +60,8 @@ esac
 
 # 5. apply tfplan.
 tofu apply tfplan
-# Extension point: Step 6 applies k8s/overlays/$ENVIRONMENT here.
-if [ ! -d "../../../k8s/overlays/$ENVIRONMENT" ]; then
-  echo "no k8s/overlays/$ENVIRONMENT yet, so the overlay step is skipped"
+if [ -d "$OVERLAY_DIR" ]; then
+  kubectl apply -k "$OVERLAY_DIR"
+else
+  echo "no overlay at $OVERLAY_DIR, skipping the Kubernetes step"
 fi
