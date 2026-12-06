@@ -8,6 +8,8 @@ resources:
 
 patches:
   - path: patch-deployment.yaml
+  - path: patch-membership.yaml
+  - path: patch-membership-hpa.yaml
 
   - target:
       kind: Ingress
