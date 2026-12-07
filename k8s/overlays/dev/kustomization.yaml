@@ -11,6 +11,7 @@ patches:
   - path: patch-membership.yaml
   - path: patch-membership-hpa.yaml
   - path: patch-firstservice.yaml
+  - path: patch-directory.yaml
 
   - target:
       kind: Ingress
