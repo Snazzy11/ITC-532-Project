@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: firstservice
+spec:
+  replicas: 3
+  template:
+    spec:
+      containers:
+        - name: firstservice
+          image: project/firstservice:v1
+          env:
+            - name: LOG_LEVEL
+              value: warn
+          resources:
+            requests:
+              cpu: 75m
+              memory: 96Mi
+            limits:
+              cpu: 500m
+              memory: 256Mi

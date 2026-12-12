@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: directory
+spec:
+  replicas: 3
+  template:
+    spec:
+      containers:
+        - name: directory
+          image: project/directory:v1
+          env:
+            - name: LOG_LEVEL
+              value: warn
+          resources:
+            requests:
+              cpu: 30m
+              memory: 96Mi
+            limits:
+              cpu: 500m
+              memory: 256Mi

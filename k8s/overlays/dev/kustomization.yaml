@@ -1,0 +1,21 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+
+namespace: project-dev
+
+resources:
+  - ../../base
+
+patches:
+  - path: patch-deployment.yaml
+  - path: patch-membership.yaml
+  - path: patch-membership-hpa.yaml
+  - path: patch-firstservice.yaml
+  - path: patch-directory.yaml
+
+  - target:
+      kind: Ingress
+    patch: |-
+      - op: add
+        path: /spec/rules/0/host
+        value: dev.project.itc532.test
