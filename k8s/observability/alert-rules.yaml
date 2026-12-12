@@ -9,8 +9,6 @@ spec:
   groups:
     - name: itc532.api
       rules:
-        # SLO: the api Deployment in project-dev has at least one available
-        # replica 99.5% of the time over a rolling 30-day window.
         - alert: ApiUnavailable
           expr: kube_deployment_status_replicas_available{namespace="project-dev", deployment="api"} < 1
           for: 1m
