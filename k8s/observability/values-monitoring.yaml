@@ -1,0 +1,78 @@
+# Alertmanager routes and delivers notifications. Prometheus still
+# evaluates every rule and shows firing alerts without it.
+alertmanager:
+  enabled: false
+
+# k3s runs the controller manager, scheduler and proxy inside its one
+# server process, and a single-node k3s keeps cluster state in SQLite
+# rather than etcd. None of the four has an endpoint Prometheus can
+# reach, so leaving them on produces targets that are always down.
+kubeControllerManager:
+  enabled: false
+kubeScheduler:
+  enabled: false
+kubeProxy:
+  enabled: false
+kubeEtcd:
+  enabled: false
+
+defaultRules:
+  rules:
+    alertmanager: false
+    etcd: false
+    kubeProxy: false
+    kubeControllerManager: false
+    kubeSchedulerAlerting: false
+    kubeSchedulerRecording: false
+
+prometheusOperator:
+  resources:
+    requests:
+      cpu: 50m
+      memory: 128Mi
+    limits:
+      memory: 256Mi
+
+prometheus:
+  prometheusSpec:
+    retention: 2h
+    scrapeInterval: 30s
+    evaluationInterval: 30s
+    walCompression: true
+
+    # No storageSpec, so the data lives in the pod and is lost with it.
+    # Fine on a laptop, never in production.
+
+    # Load ServiceMonitors, PodMonitors and PrometheusRules from any
+    # namespace, whatever their labels.
+    serviceMonitorSelectorNilUsesHelmValues: false
+    podMonitorSelectorNilUsesHelmValues: false
+    ruleSelectorNilUsesHelmValues: false
+
+    resources:
+      requests:
+        cpu: 200m
+        memory: 512Mi
+      limits:
+        memory: 1536Mi
+
+# Grafana draws dashboards from Prometheus. This course queries
+# Prometheus directly, so Grafana stays off, with no login to manage.
+grafana:
+  enabled: false
+
+kube-state-metrics:
+  resources:
+    requests:
+      cpu: 20m
+      memory: 64Mi
+    limits:
+      memory: 128Mi
+
+prometheus-node-exporter:
+  resources:
+    requests:
+      cpu: 20m
+      memory: 32Mi
+    limits:
+      memory: 64Mi

@@ -1,0 +1,23 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: itc532-project-rules
+  namespace: monitoring
+  labels:
+    release: monitoring
+spec:
+  groups:
+    - name: itc532.api
+      rules:
+        # SLO: the api Deployment in project-dev has at least one available
+        # replica 99.5% of the time over a rolling 30-day window.
+        - alert: ApiUnavailable
+          expr: kube_deployment_status_replicas_available{namespace="project-dev", deployment="api"} < 1
+          for: 1m
+          labels:
+            severity: critical
+            team: itc532
+          annotations:
+            summary: "api in project-dev has no available replicas"
+            description: "Deployment project-dev/api reports {{ $value }} available replicas, below the minimum of 1. The API is down."
+            runbook: "First run: kubectl -n project-dev describe deployment/api, then check its events for scaling, scheduling or image-pull failures."
