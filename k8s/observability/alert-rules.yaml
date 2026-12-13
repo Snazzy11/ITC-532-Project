@@ -19,3 +19,15 @@ spec:
             summary: "api in project-dev has no available replicas"
             description: "Deployment project-dev/api reports {{ $value }} available replicas, below the minimum of 1. The API is down."
             runbook: "First run: kubectl -n project-dev describe deployment/api, then check its events for scaling, scheduling or image-pull failures."
+    - name: itc532.membership
+      rules:
+        - alert: MembershipUnavailable
+          expr: kube_deployment_status_replicas_available{namespace="project-dev", deployment="membership"} < 1
+          for: 1m
+          labels:
+            severity: critical
+            team: itc532
+          annotations:
+            summary: "Membership is down in project-dev"
+            description: "Membership has {{ $value }} available replicas in project-dev."
+            runbook: "kubectl -n project-dev describe deployment/membership"
