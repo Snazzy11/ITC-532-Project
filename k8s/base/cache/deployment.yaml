@@ -13,8 +13,20 @@ spec:
       labels:
         app: cache
     spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 999
+        runAsGroup: 1000
+        fsGroup: 1000
+        seccompProfile:
+          type: RuntimeDefault
       containers:
       - name: cache
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities:
+            drop: ["ALL"]
         image: valkey/valkey:9.1.2-alpine
         command: ["valkey-server", "--appendonly", "yes"]
         ports:

@@ -15,7 +15,7 @@ resource "kubernetes_namespace_v1" "env" {
     name = "project-${terraform.workspace}"
     labels = {
       "app.kubernetes.io/managed-by"       = "opentofu"
-      "pod-security.kubernetes.io/enforce" = "baseline"
+      "pod-security.kubernetes.io/enforce" = "restricted"
       environment                          = terraform.workspace
       tier                                 = local.cfg.tier
     }

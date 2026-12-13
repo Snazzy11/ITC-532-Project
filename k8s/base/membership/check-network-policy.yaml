@@ -1,0 +1,17 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: membership-check
+spec:
+  podSelector:
+    matchLabels:
+      app: membership-check
+  policyTypes: [Egress]
+  egress:
+    - to:
+        - podSelector:
+            matchLabels:
+              app: membership
+      ports:
+        - protocol: TCP
+          port: 8000
