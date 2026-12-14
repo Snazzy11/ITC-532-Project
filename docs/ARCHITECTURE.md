@@ -32,15 +32,16 @@ flowchart LR
     check -->|GET /health| membership
 ```
 
-Every Service is `ClusterIP`. The only way in from outside the cluster is the Traefik Ingress (`k8s/base/ingress.yaml`), which took the place of the nginx proxy in the Compose stack. NetworkPolicies (`k8s/base/network-policies.yaml` and one `network-policy.yaml` per service) deny all traffic by default. They then allow DNS, Traefik to each HTTP service on port 8000, the `monitoring` namespace to scrape port 8000, `api` to reach `db` on 5432 and `cache` on 6379, and `membership-check` to reach `membership`.
+Every one the Service is a `ClusterIP`. The only way to read from outside the cluster is by using the Traefik Ingress (`k8s/base/ingress.yaml`). We used this to take the place of the nginx proxy in our Compose. Out NetworkPolicies use default deny of trafic. Then we allow DNS and use Traefik to each HTTP service on port 8000, the `monitoring` namespace to scrape port 8000, `api` to reach `db` on 5432 and `cache` on 6379, and `membership-check` to reach `membership`.
 
 ## Services
+TODO: Fill in the owners i forgot who they are
 
 | Service | Owner | What it does | Endpoints (through the Ingress) | Depends on |
 |---|---|---|---|---|
-| `api` | Parker Scott | Stores and lists users, and caches the user list | `GET /`, `GET /health`, `GET /users`, `POST /users`, `GET /whoami`, `GET /stats` | `db`, `cache` |
-| `db` | Parker Scott | PostgreSQL 18.6. Holds the `users` table that `api` owns | none, port 5432 | its PersistentVolumeClaim `pgdata` |
-| `cache` | Parker Scott | Valkey 9.1.2. Caches `api`'s user list for 30 seconds and counts hits per `api` replica | none, port 6379 | nothing |
+| `api` |  | Stores and lists users, and caches the user list | `GET /`, `GET /health`, `GET /users`, `POST /users`, `GET /whoami`, `GET /stats` | `db`, `cache` |
+| `db` |  | PostgreSQL 18.6. Holds the `users` table that `api` owns | none, port 5432 | its PersistentVolumeClaim `pgdata` |
+| `cache` | | Valkey 9.1.2. Caches `api`'s user list for 30 seconds and counts hits per `api` replica | none, port 6379 | nothing |
 | `directory` | Parker Scott | Works out how many directory pages a club count fills, and takes club sign-up orders | `GET /compute/{n}`, `POST /orders` | nothing |
 | `membership` | Devon Burton | Validates a club membership request and returns it | `POST /memberships` | nothing |
 | `firstservice` | Douglas Varney | Echoes a message back | `POST /echo` | nothing |
@@ -57,7 +58,7 @@ Every Service is `ClusterIP`. The only way in from outside the cluster is the Tr
 | Replica counts, image tags, `LOG_LEVEL`, requests and limits per environment | Kustomize patches in `k8s/overlays/<environment>` | each Deployment |
 | OpenTofu state | Kubernetes backend: a Secret and a Lease in `default`, labelled `tfstateSecretSuffix=project` | `tofu` in `scripts/deploy.sh` |
 
-No real secret is committed. Before a real deployment, replace the placeholder password in `k8s/base/db/secret.yaml`, for example with a Secret created outside the repository.
+We made absolutely sure to not commit any secrets. Before we do any real deployment, we need to replace the placeholder password in `k8s/base/db/secret.yaml` with a Secret created outside the repository.
 
 ## Deployment path
 

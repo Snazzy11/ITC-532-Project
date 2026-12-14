@@ -47,10 +47,17 @@ Each owner wrote their service's manifests, overlay patches and runbook lines. T
 
 <!-- Write this after the last clean-machine sitting (Final 2.2). One sentence per Project Plan part. -->
 
-TODO(Parker: one sentence for each part of the Project Plan, item A of the Module 1 write-up, saying whether it was delivered.)
+This is checked against the application the Module 1 Project Step defined and the services table we kept in this README in Module 2.
 
-- The nginx proxy from the Compose stack was replaced by the Traefik Ingress in the Module 3 Project Step.
-- TODO(Parker: a pointer to `docs/ADR-004.md` only if an endpoint changed from the plan. Otherwise delete this line.)
+- **The application:** delivered. A campus club directory, built by a team of three, that `./scripts/deploy.sh prod` starts on an empty cluster with one command.
+- **`proxy`:** the Traefik Ingress replaced the nginx proxy in the Module 3 Project Step. It routes `/memberships` to `membership`, `/compute` and `/orders` to `directory`, `/echo` to `firstservice`, and everything else to `api`.
+- **`api`:** delivered. It serves `GET /`, `GET /health`, `GET /whoami`, `GET /users`, `POST /users` and `GET /stats` as 3 stateless replicas.
+- **`db`:** delivered. It is a PostgreSQL StatefulSet with a PersistentVolumeClaim that keeps `api`'s records across a Pod restart (`evidence/step4-parker.md`).
+- **`cache`:** delivered. Valkey caches `api`'s user list for 30 seconds and counts hits per replica.
+- **`directory`:** delivered. It serves `GET /compute/{n}` and `POST /orders`, the paths the Module 2 table gave it.
+- **`membership`:** delivered. It serves `POST /memberships`, and its check Job confirms it is healthy after every deploy.
+- **`firstservice`:** delivered. It serves `POST /echo`, the path the Ingress gives it. The Module 2 table left its route to its owner.
+- No endpoint changed from that table, so there is no ADR-004.
 - Service owners: `api`, `db`, `cache` and `directory`, Parker Scott. `membership`, Devon Burton. `firstservice`, Douglas Varney.
 - Last clean-machine test: TODO(each member adds one line about their own last sitting: who ran it, when, what broke and how it was fixed, or that nothing broke. Mention any `FAIL` line from `verify.sh` and why the system was delivered anyway. Logs are in `evidence/final-<git user name>.md`.)
 
