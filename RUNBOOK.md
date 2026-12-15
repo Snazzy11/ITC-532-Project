@@ -2,7 +2,7 @@
 
 These steps deploy the whole system to a local k3s cluster from a fresh copy of this repository, exercise it, and tear it down. Run every command from the repository root, the folder that holds this file.
 
-Service owners: `api`, `db`, `cache` and `directory` belong to Parker Scott, `membership` to Devon Burton (devBurton), and `firstservice` to Douglas Varney (dmacv3).
+Service owners: `cache` and `directory` belong to Parker Scott, `api` and `membership` to Devon Burton (devBurton), and the Ingress (which replaced the proxy), `db` and `firstservice` to Douglas Varney (dmacv3).
 
 ## Prerequisites
 

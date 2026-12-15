@@ -37,9 +37,9 @@ The system design is in `docs/ARCHITECTURE.md`. Alerts and rollback are in `docs
 
 | Member | Role | Services owned |
 |---|---|---|
-| Parker Scott | Core platform: data tier, API, shared deployment files | `api`, `db`, `cache`, `directory` |
-| Devon Burton (devBurton) | Membership service and its check Job, Module 7 security hardening | `membership` |
-| Douglas Varney (dmacv3) | First service | `firstservice` |
+| Parker Scott | Cache, the directory service, shared documentation | `cache`, `directory` |
+| Devon Burton (devBurton) | API, the membership service and its check Job, Module 7 security hardening | `api`, `membership` |
+| Douglas Varney (dmacv3) | Ingress (formerly the proxy), database, first service | Ingress, `db`, `firstservice` |
 
 Each owner wrote their service's manifests, overlay patches and runbook lines. The git history shows who wrote what.
 
@@ -58,7 +58,7 @@ This is checked against the application the Module 1 Project Step defined and th
 - **`membership`:** delivered. It serves `POST /memberships`, and its check Job confirms it is healthy after every deploy.
 - **`firstservice`:** delivered. It serves `POST /echo`, the path the Ingress gives it. The Module 2 table left its route to its owner.
 - No endpoint changed from that table, so there is no ADR-004.
-- Service owners: `api`, `db`, `cache` and `directory`, Parker Scott. `membership`, Devon Burton. `firstservice`, Douglas Varney.
+- Service owners: `cache` and `directory`, Parker Scott. `api` and `membership`, Devon Burton. The Ingress, `db` and `firstservice`, Douglas Varney.
 - Last clean-machine test: TODO(each member adds one line about their own last sitting: who ran it, when, what broke and how it was fixed, or that nothing broke. Mention any `FAIL` line from `verify.sh` and why the system was delivered anyway. Logs are in `evidence/final-<git user name>.md`.)
 
 Evidence from earlier steps: data surviving a `db-0` restart is in `evidence/step4-parker.md`. The monitoring queries and the firing alert are in `evidence/step7-parker.md`.

@@ -32,16 +32,16 @@ flowchart LR
     check -->|GET /health| membership
 ```
 
-Every one the Service is a `ClusterIP`. The only way to read from outside the cluster is by using the Traefik Ingress (`k8s/base/ingress.yaml`). We used this to take the place of the nginx proxy in our Compose. Out NetworkPolicies use default deny of trafic. Then we allow DNS and use Traefik to each HTTP service on port 8000, the `monitoring` namespace to scrape port 8000, `api` to reach `db` on 5432 and `cache` on 6379, and `membership-check` to reach `membership`.
+Every one the Service is a `ClusterIP`. The only way to read from outside the cluster is by using the Traefik Ingress (`k8s/base/ingress.yaml`). We used this to take the place of the nginx proxy in our Compose. Our NetworkPolicies use default deny of traffic. Then we allow DNS and use Traefik to each HTTP service on port 8000, the `monitoring` namespace to scrape port 8000, `api` to reach `db` on 5432 and `cache` on 6379, and `membership-check` to reach `membership`.
 
 ## Services
-TODO: Fill in the owners i forgot who they are
 
 | Service | Owner | What it does | Endpoints (through the Ingress) | Depends on |
 |---|---|---|---|---|
-| `api` |  | Stores and lists users, and caches the user list | `GET /`, `GET /health`, `GET /users`, `POST /users`, `GET /whoami`, `GET /stats` | `db`, `cache` |
-| `db` |  | PostgreSQL 18.6. Holds the `users` table that `api` owns | none, port 5432 | its PersistentVolumeClaim `pgdata` |
-| `cache` | | Valkey 9.1.2. Caches `api`'s user list for 30 seconds and counts hits per `api` replica | none, port 6379 | nothing |
+| Ingress (`project-ingress`) | Douglas Varney | Traefik routing that replaced the nginx proxy. It sends each path to its service | `/`, `/memberships`, `/compute`, `/orders`, `/echo` | `api`, `membership`, `directory`, `firstservice` |
+| `api` | Devon Burton | Stores and lists users, and caches the user list | `GET /`, `GET /health`, `GET /users`, `POST /users`, `GET /whoami`, `GET /stats` | `db`, `cache` |
+| `db` | Douglas Varney | PostgreSQL 18.6. Holds the `users` table that `api` owns | none, port 5432 | its PersistentVolumeClaim `pgdata` |
+| `cache` | Parker Scott | Valkey 9.1.2. Caches `api`'s user list for 30 seconds and counts hits per `api` replica | none, port 6379 | nothing |
 | `directory` | Parker Scott | Works out how many directory pages a club count fills, and takes club sign-up orders | `GET /compute/{n}`, `POST /orders` | nothing |
 | `membership` | Devon Burton | Validates a club membership request and returns it | `POST /memberships` | nothing |
 | `firstservice` | Douglas Varney | Echoes a message back | `POST /echo` | nothing |
