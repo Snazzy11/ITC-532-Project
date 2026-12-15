@@ -45,8 +45,6 @@ Each owner wrote their service's manifests, overlay patches and runbook lines. T
 
 ## Delivered
 
-<!-- Write this after the last clean-machine sitting (Final 2.2). One sentence per Project Plan part. -->
-
 This is checked against the application the Module 1 Project Step defined and the services table we kept in this README in Module 2.
 
 - **The application:** delivered. A campus club directory, built by a team of three, that `./scripts/deploy.sh prod` starts on an empty cluster with one command.
@@ -59,7 +57,10 @@ This is checked against the application the Module 1 Project Step defined and th
 - **`firstservice`:** delivered. It serves `POST /echo`, the path the Ingress gives it. The Module 2 table left its route to its owner.
 - No endpoint changed from that table, so there is no ADR-004.
 - Service owners: `cache` and `directory`, Parker Scott. `api` and `membership`, Devon Burton. The Ingress, `db` and `firstservice`, Douglas Varney.
-- Last clean-machine test: TODO(each member adds one line about their own last sitting: who ran it, when, what broke and how it was fixed, or that nothing broke. Mention any `FAIL` line from `verify.sh` and why the system was delivered anyway. Logs are in `evidence/final-<git user name>.md`.)
+- Last clean-machine test, one line per member:
+  - **Parker Scott**, 15 December 2026, at commit `82baba5`. I followed the steps in `RUNBOOK.md` from a freshly made clone, only after I removed every image. There were no errors or breaks I can recall. `deploy.sh` rejected the `qa` and `rollback`, successfully deployed `prod`, and every workload rolled out well. The `verify.sh` script passed all six checks. When I scaled `cache` to zero, `GET /users` returned a `500` as expected, and it returned `200` after recovering without restarting. The log is `evidence/final-Parker-Scott.md`.
+  - **Devon Burton**: [DEVON: date, commit, what broke and how it was fixed or "nothing broke", any `FAIL` line, log file name]
+  - **Douglas Varney**: [DOUG: date, commit, what broke and how it was fixed or "nothing broke", any `FAIL` line, log file name]
 
 Evidence from earlier steps: data surviving a `db-0` restart is in `evidence/step4-parker.md`. The monitoring queries and the firing alert are in `evidence/step7-parker.md`.
 
