@@ -24,7 +24,7 @@ Team Members: Parker Scott, Devon Burton, and Douglas Varney (dmacv3).
 Everyone write and commit it yourself
 
 ### Parker Scott
-Write 1 paragraph
+I had a quite postitive experience overall in this class. Coming in, I had really wanted to learn how cloud applications worked. I have pretty good knowledge on how most pieces of software work, but for Cloud infrastructure I was mostly clueless. Now I have the base knowledge to think about how an application might work when it is deployed to the cloud. I have the pieces I need to start making my own cloud applications if I wanted. Hopefully, the knowledge I have is enough to get my foot in the door in a cloud development or management role, as that is what I really want. In this project, I struggled with understanding the content just because there is so much to know. I think we did a good job of executing it though.
 
 ### Devon Burton
 Write 1 paragraph
