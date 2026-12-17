@@ -1,5 +1,7 @@
 # Final Video Links
 
+## Doug
+https://www.youtube.com/watch?v=_ftJDFdP47k
 
 ## Parker
 (privated to only members of CMU)
