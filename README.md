@@ -59,7 +59,7 @@ This is checked against the application the Module 1 Project Step defined and th
 - Service owners: `cache` and `directory`, Parker Scott. `api` and `membership`, Devon Burton. The Ingress, `db` and `firstservice`, Douglas Varney.
 - Last clean-machine test, one line per member:
   - **Parker Scott**, 15 December 2026, at commit `82baba5`. I followed the steps in `RUNBOOK.md` from a freshly made clone, only after I removed every image. There were no errors or breaks I can recall. `deploy.sh` rejected the `qa` and `rollback`, successfully deployed `prod`, and every workload rolled out well. The `verify.sh` script passed all six checks. When I scaled `cache` to zero, `GET /users` returned a `500` as expected, and it returned `200` after recovering without restarting. The log is `evidence/final-Parker-Scott.md`.
-  - **Devon Burton**: [DEVON: date, commit, what broke and how it was fixed or "nothing broke", any `FAIL` line, log file name]
+  - **Devon Burton**, 15 December 2026, commit `6a9a9fe`. In my automated test run, `deploy.sh` rejected both `qa` and `rollback prod` with exit code 1. The membership job did all six checks and passed. I got a `500` on `GET /users` while Valkey was down and again on the first try after it came back up. The next request returned `200`. None of the three API pods restarted. Teardown removed all seven OpenTofu resources.
   - **Douglas Varney**: [DOUG: date, commit, what broke and how it was fixed or "nothing broke", any `FAIL` line, log file name]
 
 Evidence from earlier steps: data surviving a `db-0` restart is in `evidence/step4-parker.md`. The monitoring queries and the firing alert are in `evidence/step7-parker.md`.
