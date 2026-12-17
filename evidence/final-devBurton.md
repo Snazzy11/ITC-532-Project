@@ -1,7 +1,7 @@
 
 ### 2.2
 $ git log -1 --oneline
-6a9a9fe parker final commits
+355dedd devon evidence
 
 [exit 0]
 
@@ -40,6 +40,14 @@ If you'd like to know more about provider signing, you can read about it here:
 https://opentofu.org/docs/cli/plugins/signing/
 
 OpenTofu has been successfully initialized!
+
+You may now begin working with OpenTofu. Try running "tofu plan" to see
+any changes that are required for your infrastructure. All OpenTofu commands
+should now work.
+
+If you ever set or change modules or backend configuration for OpenTofu,
+rerun this command to reinitialize your working directory. If you forget, other
+commands will detect it and remind you to do so if necessary.
 Created and switched to workspace "prod"!
 
 You're now on a new, empty workspace. Workspaces isolate their state,
@@ -219,21 +227,28 @@ Changes to Outputs:
       + "app-env",
       + "api-env",
     ]
+
+─────────────────────────────────────────────────────────────────────────────
+
+Saved the plan to: tfplan
+
+To perform exactly these actions, run the following command to apply:
+    tofu apply "tfplan"
 PLAN EXITED 2, CHANGES DETECTED
 kubernetes_namespace_v1.env: Creating...
 kubernetes_namespace_v1.env: Creation complete after 0s [id=project-prod]
+module.app_env.kubernetes_secret_v1.this: Creating...
 module.api_env.kubernetes_config_map_v1.this: Creating...
+kubernetes_resource_quota_v1.env: Creating...
+module.app_env.kubernetes_config_map_v1.this: Creating...
 module.api_env.kubernetes_secret_v1.this: Creating...
 kubernetes_limit_range_v1.env: Creating...
-kubernetes_resource_quota_v1.env: Creating...
-module.app_env.kubernetes_secret_v1.this: Creating...
-module.app_env.kubernetes_config_map_v1.this: Creating...
-module.api_env.kubernetes_config_map_v1.this: Creation complete after 0s [id=project-prod/api-env]
-module.api_env.kubernetes_secret_v1.this: Creation complete after 0s [id=project-prod/api-env]
-module.app_env.kubernetes_secret_v1.this: Creation complete after 0s [id=project-prod/app-env]
-module.app_env.kubernetes_config_map_v1.this: Creation complete after 0s [id=project-prod/app-env]
-kubernetes_limit_range_v1.env: Creation complete after 0s [id=project-prod/project-limits]
-kubernetes_resource_quota_v1.env: Creation complete after 0s [id=project-prod/project-quota]
+module.app_env.kubernetes_secret_v1.this: Creation complete after 1s [id=project-prod/app-env]
+module.app_env.kubernetes_config_map_v1.this: Creation complete after 1s [id=project-prod/app-env]
+kubernetes_limit_range_v1.env: Creation complete after 1s [id=project-prod/project-limits]
+module.api_env.kubernetes_config_map_v1.this: Creation complete after 1s [id=project-prod/api-env]
+module.api_env.kubernetes_secret_v1.this: Creation complete after 1s [id=project-prod/api-env]
+kubernetes_resource_quota_v1.env: Creation complete after 1s [id=project-prod/project-quota]
 
 Apply complete! Resources: 7 added, 0 changed, 0 destroyed.
 
@@ -314,7 +329,6 @@ deployment.apps/cache scaled
 
 ### 2.2
 $ kubectl -n project-prod wait --for=delete pod -l app=cache --timeout=60s
-pod/cache-c549c6f5-kbggf condition met
 
 [exit 0]
 
@@ -323,7 +337,7 @@ $ curl -s -i -H Host:\ prod.project.itc532.test http://localhost/users
 HTTP/1.1 500 Internal Server Error
 Content-Length: 21
 Content-Type: text/plain; charset=utf-8
-Date: Wed, 16 Dec 2026 02:04:36 GMT
+Date: Thu, 17 Dec 2026 04:47:40 GMT
 Server: uvicorn
 
 Internal Server Error
@@ -331,7 +345,7 @@ Internal Server Error
 
 ### 2.2
 $ sh -c kubectl\ -n\ project-prod\ logs\ -l\ app=api\ --tail=-1\ \|\ grep\ \"\ 500\ \"
-INFO:     10.42.0.34:38138 - "GET /users HTTP/1.1" 500 Internal Server Error
+INFO:     10.42.0.34:56454 - "GET /users HTTP/1.1" 500 Internal Server Error
 
 [exit 0]
 
@@ -343,20 +357,8 @@ deployment.apps/cache scaled
 
 ### 2.2
 $ kubectl -n project-prod rollout status deployment/cache --timeout=120s
-Waiting for deployment "cache" rollout to finish: 0 of 1 updated replicas are available...
 deployment "cache" successfully rolled out
 
-[exit 0]
-
-### 2.2
-$ curl -s -i -H Host:\ prod.project.itc532.test http://localhost/users
-HTTP/1.1 500 Internal Server Error
-Content-Length: 21
-Content-Type: text/plain; charset=utf-8
-Date: Wed, 16 Dec 2026 02:04:45 GMT
-Server: uvicorn
-
-Internal Server Error
 [exit 0]
 
 ### 2.2
@@ -364,10 +366,10 @@ $ curl -s -i -H Host:\ prod.project.itc532.test http://localhost/users
 HTTP/1.1 200 OK
 Content-Length: 130
 Content-Type: application/json
-Date: Wed, 16 Dec 2026 02:04:46 GMT
+Date: Thu, 17 Dec 2026 04:48:18 GMT
 Server: uvicorn
 
-{"source":"database","served_by":"api-5bbcf567fb-kvqv7:703b9a","users":[{"id":1,"name":"Ada Lovelace","email":"ada@example.edu"}]}
+{"source":"database","served_by":"api-5bbcf567fb-pmds4:757503","users":[{"id":1,"name":"Ada Lovelace","email":"ada@example.edu"}]}
 [exit 0]
 
 ### 2.2
@@ -381,6 +383,14 @@ Initializing provider plugins...
 - Using previously-installed hashicorp/kubernetes v3.3.0
 
 OpenTofu has been successfully initialized!
+
+You may now begin working with OpenTofu. Try running "tofu plan" to see
+any changes that are required for your infrastructure. All OpenTofu commands
+should now work.
+
+If you ever set or change modules or backend configuration for OpenTofu,
+rerun this command to reinitialize your working directory. If you forget, other
+commands will detect it and remind you to do so if necessary.
 configmap "api-config" deleted from project-prod namespace
 secret "db-credentials" deleted from project-prod namespace
 service "api" deleted from project-prod namespace
@@ -411,11 +421,11 @@ networkpolicy.networking.k8s.io "membership" deleted from project-prod namespace
 networkpolicy.networking.k8s.io "membership-check" deleted from project-prod namespace
 kubernetes_namespace_v1.env: Refreshing state... [id=project-prod]
 kubernetes_resource_quota_v1.env: Refreshing state... [id=project-prod/project-quota]
-module.app_env.kubernetes_config_map_v1.this: Refreshing state... [id=project-prod/app-env]
 kubernetes_limit_range_v1.env: Refreshing state... [id=project-prod/project-limits]
+module.app_env.kubernetes_config_map_v1.this: Refreshing state... [id=project-prod/app-env]
+module.app_env.kubernetes_secret_v1.this: Refreshing state... [id=project-prod/app-env]
 module.api_env.kubernetes_secret_v1.this: Refreshing state... [id=project-prod/api-env]
 module.api_env.kubernetes_config_map_v1.this: Refreshing state... [id=project-prod/api-env]
-module.app_env.kubernetes_secret_v1.this: Refreshing state... [id=project-prod/app-env]
 
 OpenTofu used the selected providers to generate the following execution
 plan. Resource actions are indicated with the following symbols:
@@ -436,8 +446,8 @@ OpenTofu will perform the following actions:
             } -> null
           - name             = "project-limits" -> null
           - namespace        = "project-prod" -> null
-          - resource_version = "146454" -> null
-          - uid              = "210bc5e5-5c68-4ff2-a703-22df1ceb3270" -> null
+          - resource_version = "154851" -> null
+          - uid              = "74074b78-2876-46e9-a188-64135b4efa90" -> null
         }
 
       - spec {
@@ -472,8 +482,8 @@ OpenTofu will perform the following actions:
               - "tier"                               = "production"
             } -> null
           - name             = "project-prod" -> null
-          - resource_version = "146449" -> null
-          - uid              = "0d5692ed-e379-4e1b-aa35-ad913551eca3" -> null
+          - resource_version = "154849" -> null
+          - uid              = "fd2e6a02-fd36-4825-b5c0-71e519f76a77" -> null
         }
     }
 
@@ -490,8 +500,8 @@ OpenTofu will perform the following actions:
             } -> null
           - name             = "project-quota" -> null
           - namespace        = "project-prod" -> null
-          - resource_version = "147191" -> null
-          - uid              = "65efe2b8-c6a5-4903-8ac2-05f024bb5168" -> null
+          - resource_version = "155663" -> null
+          - uid              = "44b1b510-1fc7-4895-aac9-54d92126a502" -> null
         }
 
       - spec {
@@ -520,8 +530,8 @@ OpenTofu will perform the following actions:
             } -> null
           - name             = "api-env" -> null
           - namespace        = "project-prod" -> null
-          - resource_version = "146452" -> null
-          - uid              = "116c0001-80ab-47b0-8c29-54fd863a8025" -> null
+          - resource_version = "154857" -> null
+          - uid              = "47f3b9b1-9307-4b1b-88a9-40c7a7d9fa45" -> null
         }
     }
 
@@ -544,8 +554,8 @@ OpenTofu will perform the following actions:
             } -> null
           - name             = "api-env" -> null
           - namespace        = "project-prod" -> null
-          - resource_version = "146457" -> null
-          - uid              = "02b496df-b5f1-4bb4-aa6d-f573f13c7ca9" -> null
+          - resource_version = "154856" -> null
+          - uid              = "5515d00a-0839-48e1-a4c6-586dd8ad17d7" -> null
         }
     }
 
@@ -568,8 +578,8 @@ OpenTofu will perform the following actions:
             } -> null
           - name             = "app-env" -> null
           - namespace        = "project-prod" -> null
-          - resource_version = "146455" -> null
-          - uid              = "21107667-515c-45f3-9673-adeaf2e0bc1d" -> null
+          - resource_version = "154854" -> null
+          - uid              = "0b300ee4-626d-487c-bf47-3e8257303d0c" -> null
         }
     }
 
@@ -592,8 +602,8 @@ OpenTofu will perform the following actions:
             } -> null
           - name             = "app-env" -> null
           - namespace        = "project-prod" -> null
-          - resource_version = "146453" -> null
-          - uid              = "36c076df-477f-4b6d-b998-718da00da003" -> null
+          - resource_version = "154853" -> null
+          - uid              = "b4a1b7b8-8142-4f42-a332-a395a072ea56" -> null
         }
     }
 
@@ -605,18 +615,18 @@ Changes to Outputs:
       - "app-env",
       - "api-env",
     ] -> null
-module.app_env.kubernetes_secret_v1.this: Destroying... [id=project-prod/app-env]
 kubernetes_limit_range_v1.env: Destroying... [id=project-prod/project-limits]
+module.api_env.kubernetes_secret_v1.this: Destroying... [id=project-prod/api-env]
+module.app_env.kubernetes_secret_v1.this: Destroying... [id=project-prod/app-env]
+kubernetes_resource_quota_v1.env: Destroying... [id=project-prod/project-quota]
 module.api_env.kubernetes_config_map_v1.this: Destroying... [id=project-prod/api-env]
 module.app_env.kubernetes_config_map_v1.this: Destroying... [id=project-prod/app-env]
-kubernetes_resource_quota_v1.env: Destroying... [id=project-prod/project-quota]
-module.api_env.kubernetes_secret_v1.this: Destroying... [id=project-prod/api-env]
 kubernetes_resource_quota_v1.env: Destruction complete after 0s
 module.api_env.kubernetes_config_map_v1.this: Destruction complete after 0s
-module.app_env.kubernetes_secret_v1.this: Destruction complete after 0s
-kubernetes_limit_range_v1.env: Destruction complete after 0s
-module.app_env.kubernetes_config_map_v1.this: Destruction complete after 0s
 module.api_env.kubernetes_secret_v1.this: Destruction complete after 0s
+module.app_env.kubernetes_config_map_v1.this: Destruction complete after 0s
+kubernetes_limit_range_v1.env: Destruction complete after 0s
+module.app_env.kubernetes_secret_v1.this: Destruction complete after 0s
 kubernetes_namespace_v1.env: Destroying... [id=project-prod]
 kubernetes_namespace_v1.env: Still destroying... [id=project-prod, 10s elapsed]
 kubernetes_namespace_v1.env: Destruction complete after 13s
